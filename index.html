@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Make Herbal Lip Balm</title>
+    <!-- We will use Times New Roman as requested -->
+    <style>
+        :root {
+            /* New theme colors based on the "Group Nisa" screenshots */
+            --brand-teal: #008b8b; /* A solid teal from the gradient */
+            --brand-light-teal: #e0f2f1;
+            --brand-cream: #fdfdfd;
+            --brand-dark: #333;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--brand-cream);
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--brand-teal);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background-image: linear-gradient(to right, var(--brand-teal), #00c4c4);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .app-main {
+            padding: 2rem;
+        }
+
+        /* Animation Stage */
+        .animation-stage {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-color: var(--brand-light-teal);
+            border-radius: 12px;
+            border: 1px solid var(--brand-teal);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage-element {
+            position: absolute;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+            transform: scale(0.5);
+            font-size: 5rem; /* Emojis as visuals */
+        }
+        
+        /* Specific element positions */
+        .elem-wax { top: 30%; left: 15%; }
+        .elem-carrier-oil { top: 30%; left: 35%; }
+        .elem-pot { top: 40%; left: 60%; font-size: 7rem; }
+        .elem-fire { top: 75%; left: 60%; font-size: 4rem; }
+        
+        .elem-melted-pot { top: 40%; left: 25%; font-size: 7rem; color: #f7e8a8; }
+        .elem-shea { top: 30%; left: 65%; }
+        
+        .elem-full-pot { top: 40%; left: 10%; font-size: 7rem; color: #f7e8a8; }
+        .elem-vit-e { top: 20%; left: 40%; }
+        .elem-herb { top: 20%; left: 55%; }
+        .elem-flavor { top: 20%; left: 70%; }
+        .elem-color { top: 20%; left: 85%; }
+
+        .elem-final-pot { top: 40%; left: 25%; font-size: 7rem; color: #f7d8f3; }
+        .elem-spoon { top: 30%; left: 50%; font-size: 6rem; }
+        .elem-lip-tube { top: 40%; left: 75%; font-size: 6rem; }
+        
+        .elem-final-tube { top: 40%; left: 40%; font-size: 6rem; }
+        .elem-label { top: 40%; left: 60%; font-size: 4rem; }
+        
+        .elem-finished { top: 40%; left: 50%; transform: translate(-50%, -50%); }
+
+        /* Step Instructions */
+        .step-instructions {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            min-height: 100px;
+        }
+
+        .step-instructions h2 {
+            font-size: 1.75rem;
+            color: var(--brand-teal);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-instructions p {
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .nav-buttons button {
+            font-family: var(--font-family);
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: var(--brand-teal);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 139, 139, 0.3);
+        }
+
+        .nav-buttons button:hover:not(:disabled) {
+            background-color: #005f5f;
+            box-shadow: 0 6px 15px rgba(0, 139, 139, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons button:disabled {
+            background-color: #c0c0c0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Animation States */
+        .stage-element.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .elem-wax.melted, .elem-carrier-oil.melted {
+            transform: scale(0.8) translate(100%, 50%);
+        }
+        .elem-pot.full {
+            color: #f7e8a8; /* Melted wax color */
+        }
+        
+        .elem-shea.added {
+            transform: scale(1) translate(-100%, 50%);
+        }
+        .elem-melted-pot.full {
+            color: #f7e8a8;
+        }
+
+        .elem-vit-e.added, .elem-herb.added, .elem-flavor.added, .elem-color.added {
+            transform: scale(0.8) translate(100%, 150%);
+            opacity: 0;
+        }
+        .elem-full-pot.full {
+            color: #f7d8f3; /* Added color */
+        }
+        
+        .elem-spoon.mixing {
+            animation: mix 1.5s ease-in-out;
+        }
+        @keyframes mix {
+            0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+            25% { transform: scale(1) translate(-50%, 0) rotate(-30deg); }
+            75% { transform: scale(1) translate(0, 0) rotate(30deg); }
+            100% { transform: scale(1) translate(0, 0) rotate(0deg); }
+        }
+        
+        .elem-final-pot.poured {
+            transform: scale(0.2) translate(180%, 0);
+            opacity: 0;
+        }
+        
+        .elem-label.labeled {
+            transform: scale(1) translateX(-50%);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Herbal Lip Balm Demo 🌿💄</h1>
+        </header>
+        <main class="app-main">
+            <!-- Animation stage where visuals appear -->
+            <div class="animation-stage" id="animationStage">
+                <!-- Step 0: Welcome -->
+                <div class="stage-element elem-finished" data-step="0">👩‍🔬 🌿 ✨</div>
+                
+                <!-- Step 1: Melt -->
+                <div class="stage-element elem-wax" data-step="1">🐝</div>
+                <div class="stage-element elem-carrier-oil" data-step="1">🏺</div>
+                <div class="stage-element elem-pot" data-step="1">🍲</div>
+                <div class="stage-element elem-fire" data-step="1">🔥</div>
+
+                <!-- Step 2: Cool & Add Butter -->
+                <div class="stage-element elem-melted-pot" data-step="2">🍲</div>
+                <div class="stage-element elem-shea" data-step="2">🧈</div>
+
+                <!-- Step 3: Add Additives -->
+                <div class="stage-element elem-full-pot" data-step="3">🍲</div>
+                <div class="stage-element elem-vit-e" data-step="3">💧</div>
+                <div class="stage-element elem-herb" data-step="3">🌿</div>
+                <div class="stage-element elem-flavor" data-step="3">🍓</div>
+                <div class="stage-element elem-color" data-step="3">🎨</div>
+                
+                <!-- Step 4: Blend & Pour -->
+                <div class="stage-element elem-final-pot" data-step="4">🍲</div>
+                <div class="stage-element elem-spoon" data-step="4">🥄</div>
+                <div class="stage-element elem-lip-tube" data-step="4">💄</div>
+                
+                <!-- Step 5: Set & Label -->
+                <div class="stage-element elem-final-tube" data-step="5">💄</div>
+                <div class="stage-element elem-label" data-step="5">🏷️</div>
+                
+                <!-- Step 6: Finish -->
+                <div class="stage-element elem-finished" data-step="6">🎉</div>
+            </div>
+
+            <!-- Step-by-step instructions -->
+            <div class="step-instructions">
+                <h2 id="stepTitle">Welcome!</h2>
+                <p id="stepDescription">Ready to make 'Herbal Lip Balm'? Click "Next" to start! 🤔</p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons">
+                <button id="prevBtn" disabled>⬅️ Previous</button>
+                <button id="nextBtn">Next ➡️</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = [
+                // Step 0: Welcome
+                {
+                    title: "Welcome! 🤔",
+                    description: "Ready to make 'Herbal Lip Balm'? Click 'Next' to start!",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="0"]' }
+                        ]);
+                    }
+                },
+                
+                // Step 1: Melt
+                {
+                    title: "Step 1: Melt 🐝🏺",
+                    description: "Combine Wax and Carrier Oil in a double boiler. Heat gently until fully melted.",
+                    animation: () => {
+                        // 1. Show ingredients, pot, and heat
+                        showElements([
+                            { el: '.elem-wax[data-step="1"]' },
+                            { el: '.elem-carrier-oil[data-step="1"]', delay: 200 },
+                            { el: '.elem-pot[data-step="1"]', delay: 400 },
+                            { el: '.elem-fire[data-step="1"]', delay: 600 }
+                        ]);
+                        
+                        // 2. Animate ingredients moving into pot
+                        setTimeout(() => {
+                            document.querySelector('.elem-wax[data-step="1"]').classList.add('melted');
+                            document.querySelector('.elem-carrier-oil[data-step="1"]').classList.add('melted');
+                            document.querySelector('.elem-pot[data-step="1"]').classList.add('full');
+                        }, 1200);
+                    }
+                },
+
+                // Step 2: Cool & Add Butter
+                {
+                    title: "Step 2: Cool & Add Butter 🧈",
+                    description: "Remove from heat. Cool for 1-2 minutes, then stir in the Shea Butter.",
+                    animation: () => {
+                        // 1. Show melted pot (no fire)
+                        showElements([
+                            { el: '.elem-melted-pot[data-step="2"]' },
+                        ]);
+                        
+                        // 2. Show butter
+                        setTimeout(() => {
+                             showElements([
+                                { el: '.elem-shea[data-step="2"]' },
+                            ]);
+                        }, 800);
+                        
+                        // 3. Animate adding butter
+                        setTimeout(() => {
+                            document.querySelector('.elem-shea[data-step="2"]').classList.add('added');
+                            document.querySelector('.elem-melted-pot[data-step="2"]').classList.add('full');
+                        }, 1500);
+                    }
+                },
+                
+                // Step 3: Add Additives
+                {
+                    title: "Step 3: Add Additives 🌿💧",
+                    description: "Add Vitamin E, Herbal Extracts, Flavor/EO, and the pre-mixed Color.",
+                    animation: () => {
+                        // 1. Show full pot
+                        showElements([
+                            { el: '.elem-full-pot[data-step="3"]' }
+                        ]);
+                        
+                        // 2. Show additives with stagger
+                        setTimeout(() => {
+                             showElements([
+                                { el: '.elem-vit-e[data-step="3"]' },
+                                { el: '.elem-herb[data-step="3"]', delay: 200 },
+                                { el: '.elem-flavor[data-step="3"]', delay: 400 },
+                                { el: '.elem-color[data-step="3"]', delay: 600 }
+                            ]);
+                        }, 800);
+                        
+                        // 3. Animate adding
+                        setTimeout(() => {
+                            document.querySelector('.elem-vit-e[data-step="3"]').classList.add('added');
+                            document.querySelector('.elem-herb[data-step="3"]').classList.add('added');
+                            document.querySelector('.elem-flavor[data-step="3"]').classList.add('added');
+                            document.querySelector('.elem-color[data-step="3"]').classList.add('added');
+                            document.querySelector('.elem-full-pot[data-step="3"]').classList.add('full');
+                        }, 1800);
+                    }
+                },
+
+                // Step 4: Blend & Pour
+                {
+                    title: "Step 4: Blend & Pour 🥄💄",
+                    description: "Stir for 30-60 seconds to ensure everything is combined. Carefully pour into lip tubes.",
+                    animation: () => {
+                        // 1. Show pot, spoon, tube
+                        showElements([
+                            { el: '.elem-final-pot[data-step="4"]' },
+                            { el: '.elem-spoon[data-step="4"]', delay: 300 },
+                            { el: '.elem-lip-tube[data-step="4"]', delay: 600 }
+                        ]);
+                        
+                        // 2. Animate mixing
+                        setTimeout(() => {
+                            document.querySelector('.elem-spoon[data-step="4"]').classList.add('mixing');
+                        }, 1000);
+                        
+                        // 3. Animate pouring
+                        setTimeout(() => {
+                            document.querySelector('.elem-final-pot[data-step="4"]').classList.add('poured');
+                        }, 2000);
+                    }
+                },
+                
+                // Step 5: Set & Label
+                {
+                    title: "Step 5: Set & Label 🏷️",
+                    description: "Let them solidify at room temperature for 15-30 minutes. Label your samples (A, B, C).",
+                    animation: () => {
+                        // 1. Show final tube
+                        showElements([
+                            { el: '.elem-final-tube[data-step="5"]' }
+                        ]);
+                        
+                        // 2. Show label
+                        setTimeout(() => {
+                            showElements([
+                                { el: '.elem-label[data-step="5"]' }
+                            ]);
+                        }, 800);
+                    }
+                },
+
+                // Step 6: Finish
+                {
+                    title: "All Done! 🎉",
+                    description: "Excellent! Your Herbal Lip Balm is finished and ready for testing. 😉",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="6"]' }
+                        ]);
+                    }
+                }
+            ];
+
+            let currentStep = 0;
+            const stage = document.getElementById('animationStage');
+            const titleEl = document.getElementById('stepTitle');
+            const descEl = document.getElementById('stepDescription');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+
+            function updateUI() {
+                const step = steps[currentStep];
+                
+                // Update text
+                titleEl.textContent = step.title;
+                descEl.textContent = step.description;
+
+                // Update buttons
+                prevBtn.disabled = (currentStep === 0);
+                nextBtn.disabled = (currentStep === steps.length - 1);
+                
+                // Clear stage
+                const allElements = document.querySelectorAll('.stage-element');
+                allElements.forEach(el => {
+                    el.className = el.className.replace(/ visible| melted| full| added| mixing| poured| labeled/g, '');
+                    el.style.transitionDelay = '0s';
+                });
+
+                // Run animation
+                step.animation();
+            }
+            
+            // Helper function to show elements with optional delay
+            function showElements(elements) {
+                elements.forEach(item => {
+                    const el = document.querySelector(item.el);
+                    if (el) {
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, item.delay || 0);
+                    }
+                });
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    updateUI();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+
+            // Initial load
+            updateUI();
+        });
+    </script>
+
+</body>
+</html>
